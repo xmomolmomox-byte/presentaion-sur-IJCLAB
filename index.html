@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IJCLab | Laboratoire Irène Joliot-Curie</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', system-ui, sans-serif; }
+        .hero { background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.85)), url('https://images.unsplash.com/photo-1635070041078-e363dbe005cb') center/cover no-repeat; }
+        .sidebar { transform: translateX(-100%); transition: transform 0.4s ease-in-out; }
+        .sidebar.open { transform: translateX(0); }
+        section { scroll-margin-top: 80px; }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+<!-- HEADER -->
+<header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+        <div class="flex items-center gap-3">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/IJCLab_Logo.svg/512px-IJCLab_Logo.svg.png" 
+                 alt="Logo IJCLab" class="h-12">
+            <span class="text-2xl font-bold text-orange-600">IJCLab</span>
+        </div>
+        <button id="menuBtn" class="text-3xl text-gray-700 hover:text-orange-600">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+</header>
+
+<!-- MENU LATÉRAL -->
+<div id="sidebar" class="sidebar fixed top-0 left-0 h-full w-72 bg-white shadow-2xl z-[100] overflow-y-auto">
+    <div class="p-6">
+        <button id="closeBtn" class="float-right text-3xl text-gray-500 hover:text-red-500">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="mt-8 mb-10">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/IJCLab_Logo.svg/512px-IJCLab_Logo.svg.png" 
+                 alt="Logo IJCLab" class="h-20 mx-auto">
+        </div>
+        <nav class="space-y-6 text-lg">
+            <a href="#apropos" class="block hover:text-orange-600">À propos</a>
+            <a href="#histoire" class="block hover:text-orange-600">Histoire du Labo</a>
+            <a href="#histoire-radioactivite" class="block hover:text-orange-600">Histoire de la Radioactivité</a>
+            <a href="#recherche" class="block hover:text-orange-600">Recherche</a>
+            <a href="#plateformes" class="block hover:text-orange-600">Plateformes</a>
+            <a href="#applications" class="block hover:text-orange-600">Applications</a>
+            <a href="#contact" class="block hover:text-orange-600">Contact</a>
+        </nav>
+    </div>
+</div>
+
+<!-- HERO -->
+<header class="hero text-white py-28">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+        <h1 class="text-5xl md:text-6xl font-bold mb-4">IJCLab</h1>
+        <p class="text-2xl mb-8">Laboratoire de Physique des 2 Infinis Irène Joliot-Curie</p>
+        <a href="#recherche" class="inline-block bg-orange-600 hover:bg-orange-700 px-10 py-4 rounded-full text-lg font-semibold transition">
+            Découvrir nos recherches
+        </a>
+    </div>
+</header>
+
+<!-- À PROPOS -->
+<section id="apropos" class="py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-6">
+        <h2 class="text-4xl font-bold text-center mb-12">Qui sommes-nous ?</h2>
+        <div class="max-w-3xl mx-auto text-center">
+            <p class="text-xl">IJCLab est un laboratoire de recherche pluridisciplinaire en physique des particules, physique nucléaire, astrophysique, physique théorique, accélérateurs et applications.</p>
+            <div class="grid grid-cols-2 gap-8 mt-12">
+                <div class="bg-orange-50 p-8 rounded-2xl text-center">
+                    <div class="text-5xl font-bold text-orange-600">740</div>
+                    <div class="text-gray-600 mt-2">Membres</div>
+                </div>
+                <div class="bg-orange-50 p-8 rounded-2xl text-center">
+                    <div class="text-5xl font-bold text-orange-600">130+</div>
+                    <div class="text-gray-600 mt-2">Doctorants</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- HISTOIRE DU LABO -->
+<section id="histoire" class="py-20 bg-gray-100">
+    <div class="max-w-6xl mx-auto px-6">
+        <h2 class="text-4xl font-bold text-center mb-12">Histoire d’IJCLab</h2>
+        <div class="prose prose-lg max-w-4xl mx-auto">
+            <p class="text-xl">Le <strong>Laboratoire de Physique des 2 Infinis Irène Joliot-Curie (IJCLab)</strong> a été créé officiellement le <strong>1ᵉʳ janvier 2020</strong> par la fusion de cinq laboratoires historiques du campus d’Orsay :</p>
+            <ul class="list-disc pl-6 mt-6 space-y-3">
+                <li><strong>CSNSM</strong> – Centre de Spectrométrie Nucléaire et de Spectrométrie de Masse</li>
+                <li><strong>IMNC</strong> – Institut de Physique Nucléaire et de Cosmologie</li>
+                <li><strong>IPNO</strong> – Institut de Physique Nucléaire d’Orsay</li>
+                <li><strong>LAL</strong> – Laboratoire de l’Accélérateur Linéaire</li>
+                <li><strong>LPT</strong> – Laboratoire de Physique Théorique</li>
+            </ul>
+            <p class="mt-8">Cette fusion a permis de regrouper les expertises complémentaires autour de la physique des deux infinis. IJCLab est aujourd’hui l’un des plus grands laboratoires de l’IN2P3-CNRS avec environ <strong>740 membres</strong>, dont plus de 130 doctorants.</p>
+        </div>
+    </div>
+</section>
+
+<!-- HISTOIRE DE LA RADIOACTIVITÉ -->
+<section id="histoire-radioactivite" class="py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-6">
+        <h2 class="text-4xl font-bold text-center mb-4">Histoire de la Radioactivité</h2>
+        <p class="text-center text-orange-600 text-xl mb-12">De Becquerel aux Joliot-Curie</p>
+
+        <div class="prose prose-lg max-w-4xl mx-auto space-y-12">
+            <div>
+                <h3 class="text-2xl font-semibold mb-4">1896-1911 : Les Curie et la radioactivité naturelle</h3>
+                <p>En 1896, Henri Becquerel découvre la radioactivité de l’uranium. Marie et Pierre Curie isolent en 1898 le polonium et le radium. Ils reçoivent le Prix Nobel de Physique en 1903. Marie Curie obtient un second Nobel de Chimie en 1911.</p>
+            </div>
+            <div>
+                <h3 class="text-2xl font-semibold mb-4">1934 : La découverte majeure des Joliot-Curie</h3>
+                <p>Irène et Frédéric Joliot-Curie découvrent la <strong>radioactivité artificielle</strong>. Ils montrent qu’il est possible de rendre radioactifs des éléments stables. Cette avancée révolutionnaire leur vaut le Prix Nobel de Chimie en 1935 et ouvre la voie à la médecine nucléaire et à l’énergie nucléaire.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- RECHERCHE -->
+<section id="recherche" class="py-20 bg-gray-100">
+    <div class="max-w-6xl mx-auto px-6">
+        <h2 class="text-4xl font-bold text-center mb-12">Nos Domaines de Recherche</h2>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-white p-8 rounded-3xl shadow">
+                <h3 class="text-2xl font-semibold mb-4 text-orange-600">Physique Nucléaire</h3>
+                <p>Structure des noyaux, interactions nucléon-nucléon, carte des noyaux, nombres magiques, radioactivité.</p>
+            </div>
+            <div class="bg-white p-8 rounded-3xl shadow">
+                <h3 class="text-2xl font-semibold mb-4 text-orange-600">Physique des Hautes Énergies</h3>
+                <p>Particules élémentaires, Modèle Standard, Boson de Higgs.</p>
+            </div>
+            <div class="bg-white p-8 rounded-3xl shadow">
+                <h3 class="text-2xl font-semibold mb-4 text-orange-600">Astroparticules & Cosmologie</h3>
+                <p>Matière noire, évolution de l’Univers, rayons cosmiques.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PLATEFORMES -->
+<section id="plateformes" class="py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-6">
+        <h2 class="text-4xl font-bold text-center mb-12">Nos Plateformes Expérimentales</h2>
+        <div class="grid md:grid-cols-2 gap-10">
+            <div class="border border-orange-200 p-8 rounded-3xl"><h3 class="text-2xl font-bold mb-4">ALTO</h3><p>Accélérateur Tandem 15 MV et linéaire d’électrons pour la physique nucléaire.</p></div>
+            <div class="border border-orange-200 p-8 rounded-3xl"><h3 class="text-2xl font-bold mb-4">MOSAIC / Andromède</h3><p>Plateformes d’irradiation et d’analyse multidisciplinaires.</p></div>
+            <div class="border border-orange-200 p-8 rounded-3xl"><h3 class="text-2xl font-bold mb-4">LASERIX</h3><p>Plateforme laser haute intensité.</p></div>
+            <div class="border border-orange-200 p-8 rounded-3xl"><h3 class="text-2xl font-bold mb-4">SUPRATECH</h3><p>R&D sur les cavités supraconductrices.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- APPLICATIONS -->
+<section id="applications" class="py-20 bg-gray-100">
+    <div class="max-w-6xl mx-auto px-6">
+        <h2 class="text-4xl font-bold text-center mb-12">Applications Sociétales</h2>
+        <div class="grid md:grid-cols-3 gap-10">
+            <div class="bg-white p-8 rounded-3xl shadow"><h3 class="text-2xl font-semibold mb-4">Énergie & Environnement</h3><p>Physique des réacteurs, radiochimie, gestion des déchets.</p></div>
+            <div class="bg-white p-8 rounded-3xl shadow"><h3 class="text-2xl font-semibold mb-4">Santé</h3><p>Radiothérapie, isotopes médicaux, effets des rayonnements.</p></div>
+            <div class="bg-white p-8 rounded-3xl shadow"><h3 class="text-2xl font-semibold mb-4">Technologies</h3><p>Détecteurs, instrumentation, calcul scientifique.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact" class="bg-gray-900 text-white py-16 text-center">
+    <div class="max-w-6xl mx-auto px-6">
+        <p class="text-3xl font-bold mb-4">IJCLab</p>
+        <p>Campus d’Orsay • 91405 Orsay</p>
+        <a href="https://www.ijclab.in2p3.fr" target="_blank" class="mt-6 inline-block bg-orange-600 hover:bg-orange-700 px-8 py-3 rounded-full">
+            Site officiel →
+        </a>
+    </div>
+</footer>
+
+<script>
+    const menuBtn = document.getElementById('menuBtn');
+    const closeBtn = document.getElementById('closeBtn');
+    const sidebar = document.getElementById('sidebar');
+
+    menuBtn.addEventListener('click', () => sidebar.classList.add('open'));
+    closeBtn.addEventListener('click', () => sidebar.classList.remove('open'));
+
+    document.querySelectorAll('#sidebar a').forEach(link => {
+        link.addEventListener('click', () => sidebar.classList.remove('open'));
+    });
+</script>
+</body>
+</html>
